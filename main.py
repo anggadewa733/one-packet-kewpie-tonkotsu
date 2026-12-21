@@ -28,6 +28,11 @@ ENTRY = (
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 180, f"entry is {len(ENTRY)} chars, cap is 180"
+    # Tight-cap band with every beat named: packet, technique, time,
+    # texture, and the $18 bowl as the stakes comparison.
+    assert len(ENTRY) == 174, f"expected 174 chars, got {len(ENTRY)}"
+    for beat in ("Kewpie mayo", "20 seconds", "tonkotsu-rich", "$18 bowl"):
+        assert beat in ENTRY, f"missing beat: {beat!r}"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
